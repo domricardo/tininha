@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luso-Libanesa — Duas margens, uma memória</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cedro:#1B3A2E;
+    --cedro-deep:#12281F;
+    --cedro-light:#2F5745;
+    --terracota:#B5502C;
+    --terracota-soft:#C96B45;
+    --azulejo:#1D4E64;
+    --dourado:#C79A3B;
+    --areia:#F1E7CE;
+    --branco:#FBF8F1;
+    --grafite:#231F1B;
+    --font-display:'Fraunces', serif;
+    --font-body:'Work Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--grafite);
+    background:var(--branco);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  ::selection{background:var(--dourado); color:var(--cedro-deep);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0;
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{
+    background:rgba(19,40,31,0.92);
+    backdrop-filter:blur(8px);
+    padding:14px 0;
+    box-shadow:0 8px 24px rgba(0,0,0,.15);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:600; font-size:20px; color:var(--branco); letter-spacing:.3px;}
+  .brand svg{width:30px; height:30px; flex-shrink:0;}
+  .navlinks{display:flex; gap:34px; font-size:14.5px; color:rgba(251,248,241,.82); font-weight:500;}
+  .navlinks a{position:relative; padding:4px 0;}
+  .navlinks a::after{content:"";position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--dourado); transition:width .3s ease;}
+  .navlinks a:hover::after{width:100%;}
+  .navlinks a:hover{color:var(--branco);}
+  .nav-cta{
+    border:1px solid rgba(251,248,241,.5); color:var(--branco);
+    padding:9px 18px; border-radius:100px; font-size:13.5px; font-weight:500;
+    transition:all .3s ease; white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--dourado); border-color:var(--dourado); color:var(--cedro-deep);}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .menu-toggle span{width:24px; height:2px; background:var(--branco);}
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .nav-cta{display:none;}
+    .menu-toggle{display:flex;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(120% 100% at 15% 0%, var(--cedro-light) 0%, var(--cedro) 42%, var(--cedro-deep) 100%);
+    color:var(--branco);
+    padding:168px 0 110px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 92% 18%, rgba(199,154,59,.14) 0%, transparent 40%),
+      radial-gradient(circle at 8% 85%, rgba(181,80,44,.14) 0%, transparent 45%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center;
+  }
+  @media (max-width:960px){ .hero-grid{grid-template-columns:1fr; gap:64px;} }
+
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--dourado); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--dourado);}
+
+  h1.hero-title{
+    font-family:var(--font-display); font-weight:600;
+    font-size:clamp(38px, 5.4vw, 64px); line-height:1.05; letter-spacing:-.01em;
+    margin-bottom:24px;
+  }
+  h1.hero-title em{font-style:italic; font-weight:500; color:var(--dourado);}
+  .hero-sub{
+    font-size:17.5px; color:rgba(251,248,241,.82); max-width:480px; margin-bottom:36px; font-weight:300;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:52px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:100px; font-size:14.5px; font-weight:600;
+    cursor:pointer; border:none; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary{background:var(--terracota); color:var(--branco);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 24px rgba(181,80,44,.35);}
+  .btn-ghost{background:transparent; color:var(--branco); border:1px solid rgba(251,248,241,.4);}
+  .btn-ghost:hover{border-color:var(--branco); transform:translateY(-2px);}
+
+  .hero-tags{display:flex; gap:26px; flex-wrap:wrap; font-family:var(--font-mono); font-size:12px; color:rgba(251,248,241,.55);}
+  .hero-tags span{display:flex; align-items:center; gap:8px;}
+  .dot{width:5px; height:5px; border-radius:50%; background:var(--dourado); display:inline-block;}
+
+  /* ---------- MAP SIGNATURE ---------- */
+  .map-box{position:relative; aspect-ratio:1/1.05; max-width:480px; margin:0 auto;}
+  .map-svg{width:100%; height:100%; overflow:visible;}
+  .route{
+    fill:none; stroke:var(--dourado); stroke-width:1.4; stroke-dasharray:6 6;
+    stroke-linecap:round; opacity:.85;
+    stroke-dashoffset:600; animation:dash 3.5s ease-out forwards;
+  }
+  .route.r2{animation-delay:.3s;}
+  .route.r3{animation-delay:.6s;}
+  @keyframes dash{ to{ stroke-dashoffset:0; } }
+  .node{fill:var(--branco);}
+  .node-ring{fill:none; stroke:var(--dourado); stroke-width:1;}
+  .node-label{
+    font-family:var(--font-mono); font-size:9.5px; fill:rgba(251,248,241,.75); letter-spacing:.05em;
+  }
+  .node-root{fill:var(--terracota-soft);}
+  .cedro-icon{opacity:.9;}
+  .ship{
+    transform-origin:center;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .route{animation:none; stroke-dashoffset:0;}
+  }
+
+  /* ---------- STATS BAND ---------- */
+  .stats{
+    background:var(--areia); border-top:1px solid rgba(0,0,0,.06); border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    padding:52px 0;
+  }
+  .stat{padding:0 34px; border-left:1px solid rgba(35,31,27,.14);}
+  .stat:first-child{border-left:none; padding-left:0;}
+  @media (max-width:760px){
+    .stats-grid{grid-template-columns:1fr; gap:30px;}
+    .stat{border-left:none; padding:0 0 0 20px; border-left:2px solid var(--terracota);}
+    .stat:first-child{padding-left:20px; border-left:2px solid var(--terracota);}
+  }
+  .stat-num{font-family:var(--font-display); font-size:40px; font-weight:600; color:var(--cedro); line-height:1;}
+  .stat-num span{color:var(--terracota);}
+  .stat-label{font-size:14px; margin-top:10px; color:#4a453d; max-width:280px;}
+  .stats-note{
+    font-family:var(--font-mono); font-size:11.5px; color:#8a8375; padding-bottom:26px;
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{padding:104px 0;}
+  .section-head{max-width:600px; margin-bottom:56px;}
+  .section-eyebrow{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--terracota); margin-bottom:14px;
+  }
+  h2.section-title{
+    font-family:var(--font-display); font-weight:600; font-size:clamp(28px,3.4vw,40px); color:var(--cedro); line-height:1.15;
+  }
+  .section-desc{margin-top:16px; color:#5c574d; font-size:16px; max-width:520px;}
+
+  /* ---------- PILLARS (azulejo tiles) ---------- */
+  .pillars{background:var(--branco);}
+  .pillar-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(35,31,27,.12); border:1px solid rgba(35,31,27,.12);}
+  @media (max-width:880px){ .pillar-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .pillar-grid{grid-template-columns:1fr;} }
+  .pillar{
+    background:var(--branco); padding:38px 30px 32px; position:relative; overflow:hidden;
+    transition:background .35s ease;
+  }
+  .pillar:hover{background:var(--areia);}
+  .pillar-tile{
+    position:absolute; top:0; right:0; width:54px; height:54px;
+    clip-path:polygon(100% 0, 0 0, 100% 100%);
+  }
+  .pillar:nth-child(1) .pillar-tile{background:var(--cedro);}
+  .pillar:nth-child(2) .pillar-tile{background:var(--azulejo);}
+  .pillar:nth-child(3) .pillar-tile{background:var(--terracota);}
+  .pillar:nth-child(4) .pillar-tile{background:var(--dourado);}
+  .pillar-num{font-family:var(--font-mono); font-size:12px; color:#a39d8e; margin-bottom:20px;}
+  .pillar-title{font-family:var(--font-display); font-weight:600; font-size:22px; color:var(--cedro); margin-bottom:14px;}
+  .pillar ul{list-style:none;}
+  .pillar li{
+    font-size:14px; color:#5c574d; padding:7px 0 7px 16px; position:relative; border-top:1px solid rgba(35,31,27,.08);
+  }
+  .pillar li:first-of-type{border-top:none;}
+  .pillar li::before{content:"—"; position:absolute; left:0; color:var(--terracota);}
+
+  /* ---------- MANIFESTO ---------- */
+  .manifesto{
+    background:var(--cedro-deep); color:var(--branco); text-align:center; padding:120px 0;
+    position:relative;
+  }
+  .manifesto::before, .manifesto::after{
+    content:""; display:block; width:1px; height:56px; background:var(--dourado); margin:0 auto 30px;
+  }
+  .manifesto::after{margin:30px auto 0;}
+  .manifesto blockquote{
+    font-family:var(--font-display); font-style:italic; font-weight:500;
+    font-size:clamp(24px,3.4vw,38px); max-width:760px; margin:0 auto; line-height:1.35;
+  }
+  .manifesto blockquote em{color:var(--dourado); font-style:normal; font-weight:600;}
+  .manifesto-arabic{margin-top:22px; font-family:var(--font-mono); letter-spacing:.15em; color:rgba(251,248,241,.5); font-size:14px;}
+
+  /* ---------- ORIGINS TEASER ---------- */
+  .origins{background:var(--branco);}
+  .origins-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;}
+  @media (max-width:900px){ .origins-grid{grid-template-columns:1fr; gap:48px;} }
+  .origins-visual{
+    aspect-ratio:4/3; background:var(--areia); border-radius:4px; position:relative; overflow:hidden;
+    border:1px solid rgba(35,31,27,.1);
+  }
+  .origins-visual svg{width:100%; height:100%;}
+  .feature-list{margin-top:26px;}
+  .feature-item{display:flex; gap:16px; padding:16px 0; border-top:1px solid rgba(35,31,27,.1);}
+  .feature-item:first-child{border-top:none; padding-top:0;}
+  .feature-mark{
+    font-family:var(--font-mono); font-size:12px; color:var(--dourado); flex-shrink:0; padding-top:3px;
+  }
+  .feature-item h4{font-family:var(--font-body); font-weight:600; font-size:15px; color:var(--cedro); margin-bottom:4px;}
+  .feature-item p{font-size:14px; color:#5c574d;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:var(--terracota); color:var(--branco); text-align:center; padding:96px 0;
+  }
+  .cta h2{font-family:var(--font-display); font-weight:600; font-size:clamp(26px,3.6vw,40px); margin-bottom:16px;}
+  .cta p{color:rgba(251,248,241,.85); max-width:480px; margin:0 auto 34px; font-size:15.5px;}
+  .cta-form{display:flex; max-width:420px; margin:0 auto; gap:10px; flex-wrap:wrap; justify-content:center;}
+  .cta-form input{
+    flex:1; min-width:220px; padding:14px 18px; border-radius:100px; border:1px solid rgba(251,248,241,.4);
+    background:rgba(0,0,0,.12); color:var(--branco); font-family:var(--font-body); font-size:14.5px;
+  }
+  .cta-form input::placeholder{color:rgba(251,248,241,.6);}
+  .cta-form button{
+    padding:14px 24px; border-radius:100px; border:none; background:var(--cedro-deep); color:var(--branco);
+    font-weight:600; font-size:14.5px; cursor:pointer; transition:background .3s ease;
+  }
+  .cta-form button:hover{background:var(--cedro);}
+  .cta-note{margin-top:16px; font-family:var(--font-mono); font-size:11.5px; color:rgba(251,248,241,.7);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--cedro-deep); color:rgba(251,248,241,.6); padding:56px 0 30px;}
+  .footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(251,248,241,.12);}
+  .footer-brand{max-width:280px;}
+  .footer-brand .brand{color:var(--branco); margin-bottom:12px;}
+  .footer-brand p{font-size:13.5px; line-height:1.6;}
+  .footer-cols{display:flex; gap:60px; flex-wrap:wrap;}
+  .footer-col h5{font-family:var(--font-mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--dourado); margin-bottom:16px;}
+  .footer-col a{display:block; font-size:13.5px; margin-bottom:10px; color:rgba(251,248,241,.65); transition:color .25s ease;}
+  .footer-col a:hover{color:var(--branco);}
+  .footer-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:26px; font-size:12px;}
+
+  /* ---------- FADE-IN ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 4C20 4 12 12 12 20C12 24 14.5 27 18 28V34H22V28C25.5 27 28 24 28 20C28 12 20 4 20 4Z" fill="var(--dourado)"/>
+          <path d="M6 32C10 28 16 30 20 27C24 30 30 28 34 32" stroke="var(--branco)" stroke-width="1.4" fill="none"/>
+        </svg>
+        Luso-Libanesa
+      </a>
+      <div class="navlinks">
+        <a href="#pilares">Pilares</a>
+        <a href="#origens">Origens</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#comunidade">Comunidade</a>
+      </div>
+      <a href="#cta" class="nav-cta">Entrar em lista de espera</a>
+      <button class="menu-toggle" aria-label="menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Hub cultural &amp; genealógico</div>
+      <h1 class="hero-title">Duas margens,<br><em>uma memória.</em></h1>
+      <p class="hero-sub">A plataforma que liga a diáspora libanesa ao mundo lusófono — árvores genealógicas, arquivos históricos, cultura viva e apoio prático, num só lugar.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn btn-primary">Encontrar as minhas origens</a>
+        <a href="#pilares" class="btn btn-ghost">Explorar a plataforma</a>
+      </div>
+      <div class="hero-tags">
+        <span><span class="dot"></span>Genealogia</span>
+        <span><span class="dot"></span>Cultura</span>
+        <span><span class="dot"></span>Comunidade</span>
+        <span><span class="dot"></span>Serviços</span>
+      </div>
+    </div>
+
+    <div class="map-box">
+      <svg class="map-svg" viewBox="0 0 480 500">
+        <!-- routes -->
+        <path class="route r1" d="M240 90 C 180 160, 120 210, 90 320" />
+        <path class="route r2" d="M240 90 C 260 190, 250 280, 240 400" />
+        <path class="route r3" d="M240 90 C 300 170, 340 240, 370 340" />
+        <!-- root node: Beirute -->
+        <circle class="node-root" cx="240" cy="90" r="7"/>
+        <circle class="node-ring" cx="240" cy="90" r="13"/>
+        <text class="node-label" x="255" y="86">BEIRUTE</text>
+        <text class="node-label" x="255" y="98" opacity=".6">1880 →</text>
+        <!-- destination nodes -->
+        <circle class="node" cx="90" cy="320" r="5"/>
+        <circle class="node-ring" cx="90" cy="320" r="10"/>
+        <text class="node-label" x="20" y="345">LISBOA</text>
+
+        <circle class="node" cx="240" cy="400" r="5"/>
+        <circle class="node-ring" cx="240" cy="400" r="10"/>
+        <text class="node-label" x="200" y="428">SÃO PAULO</text>
+
+        <circle class="node" cx="370" cy="340" r="5"/>
+        <circle class="node-ring" cx="370" cy="340" r="10"/>
+        <text class="node-label" x="355" y="365">RIO DE JANEIRO</text>
+
+        <!-- cedar mark above root -->
+        <g class="cedro-icon" transform="translate(225,30) scale(0.9)">
+          <path d="M15 0C15 0 4 11 4 21C4 26 8 30 12.5 31V40H17.5V31C22 30 26 26 26 21C26 11 15 0 15 0Z" fill="var(--dourado)" opacity="0.9"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">+140<span>mil</span></div>
+        <div class="stat-label">imigrantes do Médio Oriente entraram no Brasil entre 1880 e 1969, maioria libaneses e sírios.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1<span>ª</span></div>
+        <div class="stat-label">maior diáspora libanesa do mundo fora do Líbano encontra-se no Brasil, segundo fontes oficiais.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0<span> hubs</span></div>
+        <div class="stat-label">plataformas digitais dedicadas à genealogia libanesa lusófona existem hoje. É essa a lacuna que preenchemos.</div>
+      </div>
+    </div>
+    <div class="stats-note">Fontes: Itamaraty, IBGE, Câmara de Comércio Árabe-Brasileira — números variam consoante metodologia.</div>
+  </div>
+</section>
+
+<section class="pillars" id="pilares">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">A plataforma</div>
+      <h2 class="section-title">Quatro pilares, um só lugar de pertença</h2>
+      <p class="section-desc">Cada módulo responde a uma pergunta diferente que a comunidade nos faz todos os dias.</p>
+    </div>
+  </div>
+  <div class="pillar-grid">
+    <div class="pillar reveal">
+      <div class="pillar-tile"></div>
+      <div class="pillar-num">01 · De onde venho?</div>
+      <div class="pillar-title">Genealogia</div>
+      <ul>
+        <li>Árvores familiares colaborativas</li>
+        <li>Arquivo de documentos históricos</li>
+        <li>Mapa interativo de origens</li>
+      </ul>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-tile"></div>
+      <div class="pillar-num">02 · O que herdei?</div>
+      <div class="pillar-title">Cultura</div>
+      <ul>
+        <li>Cursos de árabe e culinária</li>
+        <li>Biblioteca digital</li>
+        <li>Podcasts originais</li>
+      </ul>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-tile"></div>
+      <div class="pillar-num">03 · Quem é como eu?</div>
+      <div class="pillar-title">Comunidade</div>
+      <ul>
+        <li>Fórum por cidade</li>
+        <li>Agenda de eventos</li>
+        <li>Matchmaking por região de origem</li>
+      </ul>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-tile"></div>
+      <div class="pillar-num">04 · Como avanço?</div>
+      <div class="pillar-title">Serviços</div>
+      <ul>
+        <li>Apoio à cidadania</li>
+        <li>Guia de negócios</li>
+        <li>Ajuda ao imigrante</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" id="manifesto">
+  <div class="wrap">
+    <blockquote class="reveal">O cedro não esquece onde nasceu — apenas aprende a <em>florescer</em> em nova terra.</blockquote>
+    <div class="manifesto-arabic">الأرز لا ينسى مولده</div>
+  </div>
+</section>
+
+<section class="origins" id="origens">
+  <div class="wrap origins-grid">
+    <div class="reveal">
+      <div class="origins-visual">
+        <svg viewBox="0 0 400 300">
+          <rect width="400" height="300" fill="var(--areia)"/>
+          <g opacity="0.5">
+            <line x1="0" y1="60" x2="400" y2="60" stroke="var(--cedro)" stroke-width="0.5"/>
+            <line x1="0" y1="140" x2="400" y2="140" stroke="var(--cedro)" stroke-width="0.5"/>
+            <line x1="0" y1="220" x2="400" y2="220" stroke="var(--cedro)" stroke-width="0.5"/>
+          </g>
+          <circle cx="120" cy="90" r="4" fill="var(--terracota)"/>
+          <circle cx="180" cy="120" r="3" fill="var(--terracota)"/>
+          <circle cx="150" cy="160" r="5" fill="var(--terracota)"/>
+          <circle cx="210" cy="80" r="3" fill="var(--terracota)"/>
+          <circle cx="240" cy="150" r="4" fill="var(--terracota)"/>
+          <circle cx="175" cy="115" r="16" fill="none" stroke="var(--dourado)" stroke-width="1"/>
+          <text x="130" y="230" font-family="IBM Plex Mono" font-size="11" fill="var(--cedro)">MONTE LÍBANO</text>
+          <text x="130" y="248" font-family="IBM Plex Mono" font-size="9" fill="#8a8375">região de maior emigração histórica</text>
+        </svg>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-eyebrow">Mapa de origens</div>
+      <h2 class="section-title">Encontre a aldeia de onde a sua família partiu</h2>
+      <p class="section-desc">Cruzamos registos de embarque, arquivos paroquiais e árvores submetidas pela comunidade para reconstituir, aldeia a aldeia, os percursos que ligam o Líbano ao mundo lusófono.</p>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-mark">→</div>
+          <div><h4>Pesquisa por apelido, com variantes</h4><p>"Khoury", "Khouri" ou "Curi" — a pesquisa reconhece as transliterações usadas em português.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-mark">→</div>
+          <div><h4>Documentos verificados</h4><p>Parcerias com arquivos e paróquias validam registos históricos submetidos por famílias.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-mark">→</div>
+          <div><h4>Privacidade por definição</h4><p>Dados de pessoas vivas visíveis apenas a familiares autorizados.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <h2>Seja dos primeiros a entrar</h2>
+    <p>Estamos a construir o módulo de Genealogia como primeira funcionalidade. Deixe o seu email para acompanhar o lançamento e ajudar a moldar a plataforma.</p>
+    <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Obrigado — em breve entraremos em contacto';">
+      <input type="email" placeholder="o-seu-email@exemplo.com" required>
+      <button type="submit">Quero entrar</button>
+    </form>
+    <div class="cta-note">Protótipo de demonstração — sem envio real de dados.</div>
+  </div>
+</section>
+
+<footer id="comunidade">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" fill="none" width="26" height="26">
+            <path d="M20 4C20 4 12 12 12 20C12 24 14.5 27 18 28V34H22V28C25.5 27 28 24 28 20C28 12 20 4 20 4Z" fill="var(--dourado)"/>
+          </svg>
+          Luso-Libanesa
+        </div>
+        <p>Hub cultural, genealógico e comunitário da diáspora libanesa no mundo lusófono.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Plataforma</h5>
+          <a href="#pilares">Genealogia</a>
+          <a href="#pilares">Cultura</a>
+          <a href="#pilares">Comunidade</a>
+          <a href="#pilares">Serviços</a>
+        </div>
+        <div class="footer-col">
+          <h5>Projeto</h5>
+          <a href="#manifesto">Manifesto</a>
+          <a href="#origens">Mapa de origens</a>
+          <a href="#cta">Lista de espera</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Luso-Libanesa · Protótipo conceptual</span>
+      <span>ذاكرة مشتركة بين الضفتين</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
